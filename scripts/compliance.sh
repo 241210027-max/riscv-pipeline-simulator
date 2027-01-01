@@ -8,7 +8,7 @@ pass=0; fail=0
 for src in "$1"/isa/rv32ui/*.S; do
     t=$(basename "$src" .S)
     [ "$t" = fence_i ] && continue   # needs the Zifencei extension
-    clang --target=riscv32 -march=rv32i -mabi=ilp32 -nostdlib -fuse-ld=lld -Wl,-Ttext=0 \
+    clang --target=riscv32 -march=rv32i -mabi=ilp32 -nostdlib -fuse-ld=lld -Wl,-Ttext=0 -Wl,--image-base=0 \
         -Wl,--no-relax -Iscripts -I"$1/isa/macros/scalar" -o "$out/$t.elf" "$src"
     llvm-objcopy -O binary "$out/$t.elf" "$out/$t.bin"
     od -An -v -tx4 -w4 "$out/$t.bin" | tr -d ' ' > "$out/$t.hex"
