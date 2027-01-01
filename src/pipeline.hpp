@@ -1,3 +1,4 @@
+#include <cinttypes>
 #pragma once
 // Cycle-accurate five-stage pipeline: IF -> ID -> EX -> MEM -> WB.
 #include "machine.hpp"
@@ -163,10 +164,9 @@ private:
 
     void printCycle() const {
         char inFetch[32];
-        std::snprintf(inFetch, sizeof inFetch, "@%x", pc_);
-        std::printf("cycle %4I64u | IF %-10s | ID %-12s | EX %-12s | MEM %-12s | WB %-12s\n",
-                    static_cast<unsigned long long>(stats_.cycles), inFetch, label(ifId_).c_str(),
-                    label(idEx_).c_str(), label(exMem_).c_str(), label(memWb_).c_str());
+std::printf("cycle %4" PRIu64 " | IF %-10s | ID %-12s | EX %-12s | MEM %-12s | WB %-12s\n",
+            stats_.cycles, inFetch, label(ifId_).c_str(),
+            label(idEx_).c_str(), label(exMem_).c_str(), label(memWb_).c_str());
     }
 
     Machine& m_;

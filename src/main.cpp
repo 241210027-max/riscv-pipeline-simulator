@@ -39,17 +39,19 @@ int main(int argc, char** argv) {
 
     try {
         const auto program = readHex(path);
-        if (compare) {
-            std::printf("forwarding   cycles   stalls   CPI\n");
-            for (bool f : {true, false}) {
-                Machine m;
-                const PipelineStats s = run(program, f, false, m);
-                std::printf("%-10s %8I64u %8I64u   %.3f\n", f ? "on" : "off",
-                            static_cast<unsigned long long>(s.cycles),
-                            static_cast<unsigned long long>(s.stalls), s.cpi());
-            }
-            return 0;
-        }
+       if (compare) {
+    std::printf("forwarding   cycles   stalls   CPI\n");
+
+    for (bool f : {true, false}) {
+        Machine m;
+        const PipelineStats s = run(program, f, false, m);
+
+        std::printf("%-10s %8" PRIu64 " %8" PRIu64 "   %.3f\n",
+                    f ? "on" : "off", s.cycles, s.stalls, s.cpi());
+    }
+
+    return 0;
+}
         Machine m;
         report(run(program, forwarding, trace, m));
         std::printf("a0 (x10)       %d\n", static_cast<int32_t>(m.regs[10]));
