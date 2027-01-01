@@ -1,0 +1,11 @@
+name: test
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y clang lld llvm
+      - run: make && make test
+      - run: git clone --depth 1 https://github.com/riscv-software-src/riscv-tests
+      - run: scripts/compliance.sh riscv-tests

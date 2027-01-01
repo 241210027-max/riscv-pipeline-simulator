@@ -1,0 +1,4 @@
+rvsim
+rvtests
+*.exe
+riscv-tests/
